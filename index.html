@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Kavin // 90s 3D Room Portfolio</title>
+  <meta name="description" content="Kavin's 90s 3D Room Portfolio — Creative Technologist & AI Builder behind Cinematic AI Studio and Lily Assistant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <!-- 3D Room Canvas & WebGL Fallback -->
+  <div id="scene-container" aria-hidden="true">
+    <canvas id="room-canvas"></canvas>
+    <div id="webgl-fallback" class="webgl-fallback" hidden>
+      <div class="fallback-grid"></div>
+      <div class="fallback-glow"></div>
+    </div>
+    <div class="crt-scanlines"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-name">Kavin</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#hero">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="section hero-section" data-camera="desk">
+      <div class="container hero-grid">
+        <div class="hero-card retro-window">
+          <div class="window-bar">
+            <span class="window-title">Kavin — Portfolio</span>
+          </div>
+          <div class="window-body">
+            <h1>I build <span class="neon-text">video tools</span> &amp; <span class="amber-text">3D web stuff</span>.</h1>
+            <p class="lead">
+              Hey, I'm Kavin. I like making things that actually feel fun to use—from beat-synced Reel editors to weird 90s rooms like this one.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">Explore Projects →</a>
+              <a href="#contact" class="btn btn-secondary">Send a Message</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-portrait retro-window">
+          <div class="portrait-frame" id="portrait-frame">
+            <img src="assets/kavin-spidey.jpg?v=7" alt="Portrait of Kavin in Spider-Man suit" loading="eager" />
+            <canvas id="spidey-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section" data-camera="shelf">
+      <div class="container">
+        <div class="section-head">
+          <h2>Projects We Built Together</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card retro-window">
+            <div class="window-bar">
+              <span class="window-title">Cinematic AI Studio</span>
+              <span class="tag">Python • React</span>
+            </div>
+            <div class="window-body">
+              <h3>Cinematic AI Studio</h3>
+              <p>
+                Automated 1080×1920 Instagram Reel editing engine with PySceneDetect shot boundaries, OpenCV sharpness &amp; motion scoring, beat-synced FFmpeg rendering, and an NLE web studio.
+              </p>
+              <ul class="tech-list">
+                <li>FastAPI</li>
+                <li>PySceneDetect</li>
+                <li>OpenCV</li>
+                <li>FFmpeg</li>
+                <li>React + Vite</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card retro-window">
+            <div class="window-bar">
+              <span class="window-title">Lily Assistant</span>
+              <span class="tag">AI • Automation</span>
+            </div>
+            <div class="window-body">
+              <h3>Lily Assistant</h3>
+              <p>
+                Personal AI assistant workspace built for fast, context-aware workflows, natural interaction, and modular task automation.
+              </p>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>LLM Pipelines</li>
+                <li>Voice &amp; Chat</li>
+                <li>Automation</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card retro-window">
+            <div class="window-bar">
+              <span class="window-title">90s 3D Room Portfolio</span>
+              <span class="tag">Three.js • WebGL</span>
+            </div>
+            <div class="window-body">
+              <h3>90s 3D Room Portfolio</h3>
+              <p>
+                Zero-cost, real-time Three.js 90s bedroom &amp; studio featuring a CRT monitor, boombox, lava lamp, VHS shelf, and scroll-driven camera choreography.
+              </p>
+              <ul class="tech-list">
+                <li>Three.js</li>
+                <li>WebGL</li>
+                <li>CSS3D Fallback</li>
+                <li>Responsive UI</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section" data-camera="poster">
+      <div class="container about-grid">
+        <div class="retro-window about-card">
+          <div class="window-bar">
+            <span class="window-title">About Kavin</span>
+          </div>
+          <div class="window-body">
+            <h2>Late nights, CRT glow &amp; shipping real code</h2>
+            <p>
+              I've always loved the tactile feel of 90s tech—chunky monitors, cassette tapes, and figuring out how things work by taking them apart.
+            </p>
+            <p>
+              Most days I'm wiring up Python, FFmpeg, and OpenCV in <strong>Cinematic AI Studio</strong> or experimenting with Three.js in the browser.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section" data-camera="boombox">
+      <div class="container">
+        <div class="section-head">
+          <h2>Skills &amp; Tech Stack</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-disk retro-window">
+            <div class="window-bar"><span class="window-title">AI &amp; Vision</span></div>
+            <div class="window-body">
+              <p>PySceneDetect, OpenCV, SciPy, Whisper, LLM Agents, Prompt Engineering</p>
+            </div>
+          </div>
+          <div class="skill-disk retro-window">
+            <div class="window-bar"><span class="window-title">Backend &amp; Media</span></div>
+            <div class="window-body">
+              <p>Python, FastAPI, FFmpeg, Audio Beat Sync, REST APIs, Pytest</p>
+            </div>
+          </div>
+          <div class="skill-disk retro-window">
+            <div class="window-bar"><span class="window-title">Frontend &amp; 3D</span></div>
+            <div class="window-body">
+              <p>React, Vite, Three.js, WebGL, HTML5, CSS3, Responsive Design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" data-camera="window">
+      <div class="container contact-wrap">
+        <div class="retro-window contact-card">
+          <div class="window-bar">
+            <span class="window-title">Contact</span>
+          </div>
+          <div class="window-body">
+            <h2>Let's Build Something Together</h2>
+            <form id="contact-form" class="contact-form" novalidate>
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+              <div class="form-row">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" maxlength="80" placeholder="Your name" required />
+              </div>
+              <div class="form-row">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" maxlength="120" placeholder="you@example.com" required />
+              </div>
+              <div class="form-row">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" maxlength="2000" placeholder="Tell me about your project..." required></textarea>
+              </div>
+              <button type="submit" id="submit-btn" class="btn btn-primary">Transmit Message →</button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Kavin — Built with Three.js, 90s nostalgia &amp; zero cost.</p>
+      <div class="footer-links">
+        <a href="#hero">Top ↑</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js from unpkg CDN (free, no build step) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="room3d.js?v=4"></script>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
